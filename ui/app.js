@@ -140,3 +140,16 @@ async function chatSend() {
 
 el('btn-chat-send').addEventListener('click', chatSend);
 el('chat-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') chatSend(); });
+
+el('btn-run-cycle').addEventListener('click', async () => {
+  const project = el('cycle-project').value.trim() || 'tailscale-commander-elite';
+  const checkpoint = el('cycle-checkpoint').value.trim() || 'CP18';
+  el('runner-state').textContent = 'running';
+  el('chat-input').value =
+    'Run the evolution cycle test for project ' + project + ' at checkpoint ' + checkpoint +
+    '. Reply with a short status and end with the cycle signal JSON: ' +
+    '{"status":"ok","project":"' + project + '","checkpoint":"' + checkpoint +
+    '","techniques":0,"improvements":0,"tests":"0/0","release":"hold","next":""}';
+  await chatSend();
+  el('runner-state').textContent = el('chat-state').textContent;
+});
