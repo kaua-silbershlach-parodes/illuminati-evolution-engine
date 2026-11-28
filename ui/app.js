@@ -99,3 +99,44 @@ function cycleSignal(status) {
 
 el('btn-cycle-ok').addEventListener('click', () => cycleSignal('ok'));
 el('btn-cycle-blocked').addEventListener('click', () => cycleSignal('blocked'));
+
+const chatHistory = [];
+
+async function chatSend() {
+  const key = el('chat-key').value.trim();
+  const text = el('chat-input').value.trim();
+  if (!key || !text) {
+    el('chat-state').textContent = 'key and message required';
+    return;
+  }
+  el('chat-input').value = '';
+  chatHistory.push({ role: 'user', content: text });
+  el('chat-log').textContent += 'You: ' + text + '\n';
+  el('chat-state').textContent = 'waiting';
+  try {
+    const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: chatHistory }),
+    });
+    const data = await resp.json();
+    const reply = data.choices[0].message.content;
+    chatHistory.push({ role: 'assistant', content: reply });
+    el('chat-log').textContent += 'Assistant: ' + reply + '\n';
+    el('chat-state').textContent = 'ok';
+    const match = reply.match(/\{[\s\S]*"status"[\s\S]*\}/);
+    if (match) {
+      try {
+        const signal = JSON.parse(match[0]);
+        el('cycle-state').textContent = signal.status || 'ok';
+        el('cycle-log').textContent = JSON.stringify(signal, null, 2);
+      } catch (e) { /* not a signal */ }
+    }
+  } catch (err) {
+    el('chat-state').textContent = 'failed';
+    el('chat-log').textContent += 'Error: ' + err + '\n';
+  }
+}
+
+el('btn-chat-send').addEventListener('click', chatSend);
+el('chat-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') chatSend(); });

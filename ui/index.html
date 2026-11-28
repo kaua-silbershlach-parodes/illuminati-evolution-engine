@@ -29,6 +29,19 @@
     </section>
 
     <section class="card">
+      <h2>Assistant</h2>
+      <p class="state">Status: <strong id="chat-state">idle</strong></p>
+      <div class="actions">
+        <input id="chat-key" type="password" placeholder="Groq API key (kept only in this window)">
+      </div>
+      <div class="actions">
+        <input id="chat-input" type="text" placeholder="message">
+        <button id="btn-chat-send">Send</button>
+      </div>
+      <pre id="chat-log" class="log"></pre>
+    </section>
+
+    <section class="card">
       <h2>Evolution cycle</h2>
       <p class="state">Signal: <strong id="cycle-state">idle</strong></p>
       <div class="actions">

@@ -87,7 +87,7 @@ The engine runs a continuous, book-driven evolution cycle across projects: read 
 }
 ```
 
-`release` stays `hold` until the owner explicitly orders publication. The technique corpus lives in a local Oracle database; monitoring and signaling live in the application layer. External model APIs may be used as optional inference help.
+`release` stays `hold` until the owner explicitly orders publication. The technique corpus lives in a local Oracle database; monitoring and signaling live in the application layer. External model APIs may be used as optional inference help. The shell embeds an assistant panel: the operator enters an API key at runtime (kept only in the window, never stored in the repository), sends messages, and the engine monitors each reply — when a reply carries a cycle signal, the Evolution cycle panel updates automatically.
 
 ## License
 
