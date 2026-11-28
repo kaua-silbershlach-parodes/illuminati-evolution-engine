@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "security": {
+      "csp": null
+    },
+    "windows": [
+      {
+        "height": 600,
+        "label": "main",
+        "minHeight": 480,
+        "minWidth": 640,
+        "title": "Elite Continuous Evolution Engine",
+        "width": 880
+      }
+    ],
+    "withGlobalTauri": true
+  },
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "targets": [
+      "nsis"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  },
+  "identifier": "com.aeliteestrangeira.elitecontinuousevolutionengine",
+  "plugins": {
+    "updater": {
+      "endpoints": [
+        "https://github.com/kaua-silbershlach-parodes/elite-continuous-evolution-engine/releases/latest/download/latest.json"
+      ],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDVDQUVERDFCRUIwMkMyNjQKUldSa3dnTHJHOTJ1WEhFb21vdFAwWG9rRHVKNVFHNnNkRzc0OVMwV0xTbHhFdmpKKzQ0eXZSNmIK",
+      "windows": {
+        "installMode": "quiet"
+      }
+    }
+  },
+  "productName": "Elite Continuous Evolution Engine",
+  "version": "1.0.0"
+}
