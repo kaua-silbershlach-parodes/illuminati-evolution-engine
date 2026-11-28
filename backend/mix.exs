@@ -4,7 +4,7 @@ defmodule EliteContinuousEvolutionEngineBackend.MixProject do
   def project do
     [
       app: :elite_continuous_evolution_engine_backend,
-      version: "1.2.0",
+      version: "1.3.0",
       elixir: "~> 1.14",
       start_permanent: Mix.env() == :prod,
       deps: []

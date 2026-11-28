@@ -153,3 +153,12 @@ el('btn-run-cycle').addEventListener('click', async () => {
   await chatSend();
   el('runner-state').textContent = el('chat-state').textContent;
 });
+
+el('btn-open-muse').addEventListener('click', async () => {
+  try {
+    await window.__TAURI__.core.invoke('open_muse');
+    el('runner-state').textContent = 'muse open';
+  } catch (err) {
+    el('runner-state').textContent = 'muse failed: ' + err;
+  }
+});
