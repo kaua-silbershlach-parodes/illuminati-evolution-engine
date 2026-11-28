@@ -2,6 +2,10 @@
 
 A desktop application base from **A Elite Estrangeira**, combining a Rust/Tauri 2 shell, the system WebView, signed GitHub auto-updates, and an optional local Elixir/OTP backend. The UI uses plain HTML, CSS, and JavaScript; no frontend bundler or npm dependency is required.
 
+## Goal
+
+The goal is continuous, compounding evolution of every project: each project advances checkpoint by checkpoint, driven by technical books. The cycle reads the next book section, extracts its techniques into a local Oracle corpus, applies only what hardens code that already exists, verifies with tests, and records the checkpoint — then repeats. Source updates move through the cycle on their own; a release is published only on the owner's explicit word. The embedded assistant is monitored through the cycle signal, so each finished checkpoint reports its status, counts, and next step in a form external systems can act on.
+
 ## Architecture
 
 | Directory | Purpose |
