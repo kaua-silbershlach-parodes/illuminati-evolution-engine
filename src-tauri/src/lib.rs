@@ -1,3 +1,5 @@
+use tauri::Manager;
+
 /// Open the Muse web app in its own window inside the shell.
 /// The operator signs in manually in that window; the session
 /// stays in the webview and is never read by this application.
